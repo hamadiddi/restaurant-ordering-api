@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Restaurant POS</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Restaurant system</p>
+      <h1>Orders, tables, and staff login</h1>
+    </div>
+    <div class="session">
+      <span id="sessionLabel">Not logged in</span>
+      <button id="logoutButton" class="ghost hidden" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="panel login-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Staff</p>
+          <h2>Login</h2>
+        </div>
+        <span class="hint">admin / waiter / cashier / chef</span>
+      </div>
+      <form id="loginForm" class="stack">
+        <label>
+          Username
+          <input id="username" name="username" autocomplete="username" value="admin" required>
+        </label>
+        <label>
+          Password
+          <input id="password" name="password" type="password" autocomplete="current-password" value="password123" required>
+        </label>
+        <button type="submit">Login</button>
+      </form>
+      <div id="loginMessage" class="message"></div>
+    </section>
+
+    <section class="panel customer-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Customer</p>
+          <h2>Place order</h2>
+        </div>
+        <span id="tableStatus" class="status">Table not selected</span>
+      </div>
+
+      <form id="tableForm" class="table-form">
+        <label>
+          Table number or QR code
+          <input id="tableInput" name="tableInput" placeholder="T1 or QR-T1" required>
+        </label>
+        <button type="submit">Use table</button>
+      </form>
+
+      <div class="content-grid">
+        <div>
+          <div class="toolbar">
+            <h3>Menu</h3>
+            <select id="categoryFilter" aria-label="Filter menu category">
+              <option value="">All categories</option>
+            </select>
+          </div>
+          <div id="menuList" class="menu-list"></div>
+        </div>
+
+        <aside class="cart">
+          <div class="toolbar">
+            <h3>Cart</h3>
+            <span id="cartCount">0 items</span>
+          </div>
+          <div id="cartList" class="cart-list empty">Choose items from the menu.</div>
+          <label>
+            Customer note
+            <textarea id="customerNote" rows="3" placeholder="Optional note"></textarea>
+          </label>
+          <div class="total-row">
+            <span>Total</span>
+            <strong id="cartTotal">TZS 0</strong>
+          </div>
+          <button id="placeOrderButton" type="button" disabled>Place order</button>
+          <div id="orderMessage" class="message"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel staff-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">Staff view</p>
+          <h2>Quick dashboard</h2>
+        </div>
+        <button id="refreshStaffButton" class="ghost" type="button">Refresh</button>
+      </div>
+      <div id="staffContent" class="staff-content empty">Login to see staff data.</div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
