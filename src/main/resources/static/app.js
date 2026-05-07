@@ -7,6 +7,8 @@ const state = {
   cart: new Map(),
 };
 
+const API_BASE_URL = (window.RESTAURANT_API_BASE_URL || "").replace(/\/$/, "");
+
 const money = new Intl.NumberFormat("en-TZ", {
   style: "currency",
   currency: "TZS",
@@ -38,7 +40,7 @@ function authHeaders() {
 }
 
 async function api(path, options = {}) {
-  const response = await fetch(path, {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
